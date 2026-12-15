@@ -8,6 +8,7 @@ import (
 	"github.com/xelox/aoc2026/days/internal/day4"
 	"github.com/xelox/aoc2026/days/internal/day5"
 	"github.com/xelox/aoc2026/days/internal/day6"
+	"github.com/xelox/aoc2026/days/internal/day7"
 )
 
 func SolveDay1(input string) (int, int, error) {
@@ -32,4 +33,8 @@ func SolveDay5(input string) (int, int) {
 
 func SolveDay6(input string) (int, string) {
 	return day6.Solve(input)
+}
+
+func SolveDay7(input string) (string, string) {
+	return day7.Solve(input)
 }

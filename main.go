@@ -17,7 +17,7 @@ func readInput(filename string) string {
 }
 
 func main() {
-	const lastDay = 6
+	const lastDay = 7
 	day := flag.Int("day", 0, "puzzle day to run (0 runs all days)")
 	flag.Parse()
 	if *day < 0 || *day > lastDay || flag.NArg() != 0 {
@@ -36,16 +36,16 @@ func main() {
 			fmt.Fprintf(os.Stderr, "day %d: %v\n", d, err)
 			os.Exit(1)
 		}
-		fmt.Printf("d%dp1: %d\nd%dp2: %v\n", d, first, d, second)
+		fmt.Printf("d%dp1: %v\nd%dp2: %v\n", d, first, d, second)
 	}
 }
 
-func solve(day int) (int, any, error) {
+func solve(day int) (any, any, error) {
 	if day == 1 {
 		return days.SolveDay1(readInput("day1p1.txt"))
 	}
 	input := readInput(fmt.Sprintf("day%d.txt", day))
-	var first, second int
+	var first, second any
 	switch day {
 	case 2:
 		first, second = days.SolveDay2(input)
@@ -56,8 +56,9 @@ func solve(day int) (int, any, error) {
 	case 5:
 		first, second = days.SolveDay5(input)
 	case 6:
-		a, message := days.SolveDay6(input)
-		return a, message, nil
+		first, second = days.SolveDay6(input)
+	case 7:
+		first, second = days.SolveDay7(input)
 	default:
 		return 0, nil, fmt.Errorf("unknown day %d", day)
 	}
